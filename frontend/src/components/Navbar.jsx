@@ -20,8 +20,7 @@ export const Navbar = () => {
     { name: 'Home', path: '/' },
     { name: 'About', path: '/about' },
     { name: 'Projects', path: '/projects' },
-    { name: 'Impact', path: '/impact' },
-    { name: 'Get Involved', path: '/get-involved' }
+    { name: 'Impact', path: '/impact' }
   ];
 
   return (
@@ -30,18 +29,28 @@ export const Navbar = () => {
       animate={{ y: 0 }}
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled 
-          ? 'bg-black/90 backdrop-blur-lg shadow-lg shadow-amber-500/10 border-b border-amber-500/20' 
-          : 'bg-black/50 backdrop-blur-sm'
+          ? 'bg-[#0a0a0a]/90 backdrop-blur-lg shadow-lg shadow-amber-500/10 border-b border-amber-500/20' 
+          : 'bg-[#0a0a0a]/50 backdrop-blur-sm'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
-          <Link to="/" className="flex items-center space-x-3">
-            <div className="w-10 h-10 bg-gradient-to-br from-amber-500 to-yellow-500 rounded-lg flex items-center justify-center shadow-lg shadow-amber-500/30">
-              <span className="text-black font-bold text-xl">E</span>
-            </div>
+          <Link to="/" className="flex items-center space-x-3 group">
+            <motion.div 
+              className="w-10 h-10 flex items-center justify-center"
+              whileHover={{ scale: 1.1, rotate: 5 }}
+              transition={{ duration: 0.3 }}
+            >
+              <img src="/images/enactus-yellow-logo.jpg" alt="Enactus Logo" className="w-full h-full object-contain mix-blend-screen" />
+            </motion.div>
             <div className="flex flex-col">
-              <span className="font-bold text-white text-lg leading-none">Enactus</span>
+              <motion.span 
+                className="font-bold text-white text-lg leading-none"
+                whileHover={{ color: '#fbbf24' }}
+                transition={{ duration: 0.2 }}
+              >
+                Enactus
+              </motion.span>
               <span className="text-xs text-amber-400">Shaheed Rajguru</span>
             </div>
           </Link>
@@ -49,15 +58,19 @@ export const Navbar = () => {
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-8">
             {navLinks.map((link) => (
-              <Link
+              <motion.div
                 key={link.path}
-                to={link.path}
-                className={`text-sm font-medium transition-colors relative group ${
-                  location.pathname === link.path
-                    ? 'text-amber-400'
-                    : 'text-gray-300 hover:text-amber-400'
-                }`}
+                whileHover={{ y: -2 }}
+                transition={{ duration: 0.2 }}
               >
+                <Link
+                  to={link.path}
+                  className={`text-sm font-medium transition-colors relative group ${
+                    location.pathname === link.path
+                      ? 'text-amber-400'
+                      : 'text-gray-300 hover:text-amber-400'
+                  }`}
+                >
                 {link.name}
                 <span
                   className={`absolute -bottom-1 left-0 w-full h-0.5 bg-amber-500 transform transition-transform ${
@@ -65,22 +78,31 @@ export const Navbar = () => {
                   }`}
                 />
               </Link>
+              </motion.div>
             ))}
-            <Link
-              to="/contact"
-              className="bg-gradient-to-r from-amber-500 to-yellow-500 text-black px-4 py-2 rounded-lg text-sm font-bold hover:from-amber-400 hover:to-yellow-400 transition-all shadow-lg shadow-amber-500/30"
+            <motion.div
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              transition={{ duration: 0.2 }}
             >
-              Contact Us
-            </Link>
+              <Link
+                to="/contact"
+                className="block text-center bg-gradient-to-r from-amber-500 to-yellow-500 text-black px-4 py-2 rounded-lg text-sm font-bold hover:from-amber-400 hover:to-yellow-400 transition-all shadow-lg shadow-amber-500/30"
+              >
+                Contact Us
+              </Link>
+            </motion.div>
           </div>
 
           {/* Mobile Menu Button */}
-          <button
+          <motion.button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            whileHover={{ scale: 1.1 }}
+            whileTap={{ scale: 0.95 }}
             className="md:hidden p-2 rounded-lg text-amber-400 hover:bg-amber-500/10"
           >
             {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
+          </motion.button>
         </div>
       </div>
 

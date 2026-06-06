@@ -2,26 +2,53 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { ImpactCounter } from '../components/ImpactCounter';
 import { TestimonialCard } from '../components/TestimonialCard';
-import { impactStats, testimonials, timeline } from '../data/mockData';
-import { Award, TrendingUp, Heart, Leaf } from 'lucide-react';
+import { FunkyBackground } from '../components/FunkyBackground';
+import { impactStats, testimonials } from '../data/mockData';
+import { Award, TrendingUp, Heart, Leaf, Sparkles, Zap } from 'lucide-react';
 
 const Impact = () => {
   return (
-    <div className="min-h-screen pt-24 pb-20">
+    <div className="min-h-screen bg-black relative overflow-hidden">
+      <FunkyBackground />
+
       {/* Hero Section */}
-      <section className="bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50 py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="relative pt-32 pb-20 overflow-hidden">
+        {/* Background decorative elements */}
+        <div className="absolute inset-0 overflow-hidden pointer-events-none">
+          <motion.div
+            className="absolute -top-40 -right-40 w-96 h-96 bg-amber-600 opacity-10 rounded-full blur-[120px]"
+            animate={{ y: [0, 20, 0], x: [0, 10, 0] }}
+            transition={{ duration: 10, repeat: Infinity }}
+          />
+          <motion.div
+            className="absolute top-1/2 -left-32 w-72 h-72 bg-yellow-500 opacity-10 rounded-full blur-[100px]"
+            animate={{ y: [0, -20, 0] }}
+            transition={{ duration: 12, repeat: Infinity, delay: 1 }}
+          />
+        </div>
+
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.8 }}
             className="text-center"
           >
-            <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-              Our <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-purple-600">Impact</span>
+            <motion.div
+              className="inline-flex items-center space-x-2 px-4 py-2 rounded-full mb-8 border border-amber-500/30 bg-amber-500/10 backdrop-blur-md"
+              animate={{ boxShadow: ['0 0 20px rgba(245, 158, 11, 0.15)', '0 0 30px rgba(245, 158, 11, 0.3)', '0 0 20px rgba(245, 158, 11, 0.15)'] }}
+              transition={{ duration: 3, repeat: Infinity }}
+            >
+              <Zap className="text-amber-400" size={18} />
+              <span className="text-sm font-bold text-amber-400 uppercase tracking-wider">Measurable Change</span>
+            </motion.div>
+
+            <h1 className="text-5xl md:text-6xl lg:text-7xl font-black text-white mb-6 leading-tight tracking-tight">
+              Our <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500">Impact</span>
             </h1>
-            <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-              Measuring success through transformed lives, sustainable livelihoods, 
+            
+            <p className="text-lg md:text-xl text-gray-400 max-w-3xl mx-auto leading-relaxed">
+              Measuring success through <span className="text-white font-semibold">transformed lives</span>, sustainable livelihoods, 
               and environmental conservation across all our initiatives.
             </p>
           </motion.div>
@@ -31,61 +58,10 @@ const Impact = () => {
       {/* Impact Counter */}
       <ImpactCounter stats={impactStats} />
 
-      {/* Journey Timeline */}
-      <section className="py-20 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="text-center mb-16"
-          >
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Our Journey</h2>
-            <div className="w-24 h-1 bg-gradient-to-r from-indigo-600 to-purple-600 mx-auto mb-6" />
-            <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-              From a small team in 2017 to a leading social entrepreneurship cell
-            </p>
-          </motion.div>
-
-          <div className="relative">
-            {/* Timeline Line */}
-            <div className="absolute left-1/2 transform -translate-x-1/2 h-full w-1 bg-gradient-to-b from-indigo-600 to-purple-600 hidden md:block" />
-
-            <div className="space-y-12">
-              {timeline.map((item, index) => (
-                <motion.div
-                  key={item.year}
-                  initial={{ opacity: 0, x: index % 2 === 0 ? -50 : 50 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.6, delay: index * 0.1 }}
-                  className={`relative flex items-center ${
-                    index % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'
-                  } flex-col`}
-                >
-                  <div className={`w-full md:w-5/12 ${index % 2 === 0 ? 'md:text-right md:pr-12' : 'md:text-left md:pl-12'}`}>
-                    <div className="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition-shadow">
-                      <div className="text-3xl font-bold text-indigo-600 mb-2">{item.year}</div>
-                      <h3 className="text-xl font-bold text-gray-900 mb-2">{item.title}</h3>
-                      <p className="text-gray-600">{item.description}</p>
-                    </div>
-                  </div>
-
-                  {/* Center Circle */}
-                  <div className="absolute left-1/2 transform -translate-x-1/2 w-12 h-12 bg-gradient-to-br from-indigo-600 to-purple-600 rounded-full flex items-center justify-center shadow-lg hidden md:flex">
-                    <div className="w-6 h-6 bg-white rounded-full" />
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
 
       {/* Impact Highlights */}
-      <section className="py-20 bg-gradient-to-br from-gray-50 to-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="py-24 bg-[#0a0a0a] relative border-t border-white/5">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -93,41 +69,37 @@ const Impact = () => {
             transition={{ duration: 0.6 }}
             className="text-center mb-16"
           >
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-              Impact Highlights
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-black text-white mb-4 tracking-tight uppercase">
+              Impact <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-yellow-400">Highlights</span>
             </h2>
-            <div className="w-24 h-1 bg-gradient-to-r from-indigo-600 to-purple-600 mx-auto" />
+            <div className="w-24 h-1 bg-gradient-to-r from-amber-500 to-yellow-500 mx-auto rounded-full" />
           </motion.div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             {[
               {
                 icon: Award,
                 title: 'Skills Transformed',
                 value: '8+ Vocational Skills',
                 description: 'From computer science to mushroom cultivation',
-                color: 'indigo'
               },
               {
                 icon: TrendingUp,
                 title: 'Market Growth',
                 value: '17.88% Growth',
                 description: 'Project Green Haven achieving steep growth',
-                color: 'green'
               },
               {
                 icon: Heart,
                 title: 'Free Education',
                 value: '₹18L+ Worth',
                 description: 'Education provided to marginalized communities',
-                color: 'pink'
               },
               {
                 icon: Leaf,
                 title: 'Waste Upcycled',
                 value: '1300+ kg',
                 description: 'Textile and agricultural waste converted',
-                color: 'emerald'
               }
             ].map((item, index) => (
               <motion.div
@@ -136,14 +108,15 @@ const Impact = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: index * 0.1 }}
-                className="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition-shadow text-center"
+                whileHover={{ scale: 1.04, y: -8 }}
+                className="bg-white/[0.03] backdrop-blur-sm border border-white/10 rounded-2xl p-7 hover:border-amber-500/25 hover:bg-white/[0.06] transition-all duration-300 text-center group"
               >
-                <div className={`inline-flex p-4 rounded-xl bg-${item.color}-100 mb-4`}>
-                  <item.icon className={`text-${item.color}-600`} size={32} />
+                <div className="inline-flex p-4 rounded-xl bg-amber-500/15 border border-amber-500/20 mb-5 group-hover:bg-amber-500/25 group-hover:shadow-[0_0_20px_rgba(245,158,11,0.2)] transition-all duration-300">
+                  <item.icon className="text-amber-400" size={28} />
                 </div>
-                <h3 className="text-xl font-bold text-gray-900 mb-2">{item.title}</h3>
-                <div className="text-2xl font-bold text-indigo-600 mb-2">{item.value}</div>
-                <p className="text-sm text-gray-600">{item.description}</p>
+                <h3 className="text-lg font-bold text-white mb-2 group-hover:text-amber-300 transition-colors">{item.title}</h3>
+                <div className="text-2xl font-black text-[#F5A623] mb-3">{item.value}</div>
+                <p className="text-sm text-gray-500 leading-relaxed">{item.description}</p>
               </motion.div>
             ))}
           </div>
@@ -151,8 +124,10 @@ const Impact = () => {
       </section>
 
       {/* Testimonials */}
-      <section className="py-20 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="py-24 bg-gradient-to-b from-[#0a0a0a] to-[#070707] relative border-t border-white/5">
+        <div className="absolute top-20 right-0 w-[35vw] h-[35vw] bg-amber-600/5 rounded-full blur-[150px] pointer-events-none" />
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -160,11 +135,11 @@ const Impact = () => {
             transition={{ duration: 0.6 }}
             className="text-center mb-16"
           >
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-              Voices of Change
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-black text-white mb-4 tracking-tight uppercase">
+              Voices of <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-yellow-400">Change</span>
             </h2>
-            <div className="w-24 h-1 bg-gradient-to-r from-indigo-600 to-purple-600 mx-auto mb-6" />
-            <p className="text-lg text-gray-600 max-w-3xl mx-auto">
+            <div className="w-24 h-1 bg-gradient-to-r from-amber-500 to-yellow-500 mx-auto mb-6 rounded-full" />
+            <p className="text-lg text-gray-400 max-w-3xl mx-auto">
               Skills change lives, dignity transforms them
             </p>
           </motion.div>

@@ -1,97 +1,132 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
-import { Instagram, Linkedin, Facebook, Twitter, Mail, Phone, MapPin } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { Instagram, Linkedin } from 'lucide-react';
 import { socialLinks } from '../data/mockData';
 
 export const Footer = () => {
   return (
-    <footer className="bg-black text-gray-300 border-t border-amber-500/20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {/* About Section */}
-          <div>
-            <div className="flex items-center space-x-3 mb-4">
-              <div className="w-10 h-10 bg-gradient-to-br from-amber-500 to-yellow-500 rounded-lg flex items-center justify-center shadow-lg shadow-amber-500/30">
-                <span className="text-black font-bold text-xl">E</span>
-              </div>
+    <footer className="bg-[#0a0a0a] text-gray-300 border-t border-white/5 relative overflow-hidden">
+      {/* Decorative subtle background gradient */}
+      <div className="absolute -bottom-20 -left-20 w-80 h-80 bg-amber-500/5 rounded-full blur-[100px] pointer-events-none" />
+      <div className="absolute -bottom-20 -right-20 w-80 h-80 bg-yellow-500/5 rounded-full blur-[100px] pointer-events-none" />
+
+      <div className="max-w-7xl mx-auto px-6 sm:px-12 lg:px-16 py-16 relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-10 gap-12 lg:gap-16 items-start">
+          
+          {/* Column 1: Enactus Logo & College Name */}
+          <div className="lg:col-span-3 flex flex-col items-start">
+            <div className="flex items-center gap-3.5">
+              {/* Official Enactus Yellow Logo Mark */}
+              <img 
+                src="/images/enactus-yellow-logo.jpg" 
+                alt="Enactus Logo" 
+                className="w-14 h-14 object-contain mix-blend-screen flex-shrink-0" 
+              />
               <div className="flex flex-col">
-                <span className="font-bold text-white text-lg leading-none">Enactus</span>
-                <span className="text-xs text-amber-400">Shaheed Rajguru</span>
+                <span className="text-white text-4xl font-extrabold tracking-tighter leading-none lowercase">
+                  enactus
+                </span>
+                <span className="text-[11px] text-gray-400 font-bold tracking-wider uppercase mt-1">
+                  Shaheed Rajguru
+                </span>
               </div>
             </div>
-            <p className="text-sm text-gray-400 mb-4">
-              Empowering communities through entrepreneurial action and sustainable solutions.
+            <p className="text-xs text-gray-500 mt-4 leading-relaxed max-w-xs pl-1">
+              Shaheed Rajguru College of Applied Sciences for Women, University of Delhi.
             </p>
-            <div className="flex space-x-3">
-              <a href={socialLinks.instagram} className="hover:text-amber-400 transition-colors">
-                <Instagram size={20} />
-              </a>
-              <a href={socialLinks.linkedin} className="hover:text-amber-400 transition-colors">
-                <Linkedin size={20} />
-              </a>
-              <a href={socialLinks.facebook} className="hover:text-amber-400 transition-colors">
-                <Facebook size={20} />
-              </a>
-              <a href={socialLinks.twitter} className="hover:text-amber-400 transition-colors">
-                <Twitter size={20} />
-              </a>
+          </div>
+
+          {/* Column 2: Entrepreneurial / Action / Us Definitions */}
+          <div className="lg:col-span-4 flex flex-col gap-6 text-left lg:border-l lg:border-white/5 lg:pl-8 border-l-0 pl-0">
+            <div>
+              <h4 className="text-lg font-bold tracking-wide mb-1 text-white">
+                <span className="text-[#FDB813]">E</span>ntrepreneurial
+              </h4>
+              <p className="text-gray-400 text-xs md:text-sm leading-relaxed font-light">
+                Having the perspective to see an opportunity and the talent to create value from that opportunity.
+              </p>
+            </div>
+            
+            <div>
+              <h4 className="text-lg font-bold tracking-wide mb-1 text-white">
+                <span className="text-[#FDB813]">A</span>ction
+              </h4>
+              <p className="text-gray-400 text-xs md:text-sm leading-relaxed font-light">
+                The willingness to do something and the commitment to see it through even when the outcome is not guaranteed.
+              </p>
+            </div>
+            
+            <div>
+              <h4 className="text-lg font-bold tracking-wide mb-1 text-white">
+                <span className="text-[#FDB813]">U</span>s
+              </h4>
+              <p className="text-gray-400 text-xs md:text-sm leading-relaxed font-light">
+                A group of people who see themselves connected in some important way; individuals that are part of a greater whole.
+              </p>
             </div>
           </div>
 
-          {/* Quick Links */}
-          <div>
-            <h3 className="text-white font-semibold mb-4">Quick Links</h3>
-            <ul className="space-y-2">
-              <li><Link to="/" className="text-sm hover:text-amber-400 transition-colors">Home</Link></li>
-              <li><Link to="/about" className="text-sm hover:text-amber-400 transition-colors">About Us</Link></li>
-              <li><Link to="/projects" className="text-sm hover:text-amber-400 transition-colors">Our Projects</Link></li>
-              <li><Link to="/impact" className="text-sm hover:text-amber-400 transition-colors">Impact</Link></li>
-              <li><Link to="/get-involved" className="text-sm hover:text-amber-400 transition-colors">Get Involved</Link></li>
-            </ul>
+          {/* Column 3: Connect with Us & Social Buttons */}
+          <div className="lg:col-span-3 flex flex-col items-start lg:pl-4">
+            <h4 className="text-lg font-bold tracking-wide mb-3 text-[#FDB813]">
+              Connect with us
+            </h4>
+            <p className="text-gray-400 text-xs md:text-sm leading-relaxed mb-6 font-light">
+              Join the conversation and connect with us on our social media handles.
+            </p>
+            
+            {/* Horizontal Row of Brand-Colored Social Buttons */}
+            <div className="flex gap-4">
+              {/* Instagram */}
+              <motion.a
+                href={socialLinks.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram"
+                className="w-12 h-12 rounded-xl flex items-center justify-center text-white bg-gradient-to-tr from-[#fbad50] via-[#cd486b] to-[#4c68d7] shadow-md relative overflow-hidden group"
+                whileHover={{ 
+                  scale: 1.1, 
+                  rotate: 4,
+                  boxShadow: "0 0 20px rgba(205, 72, 107, 0.6)"
+                }}
+                whileTap={{ scale: 0.95 }}
+                transition={{ type: "spring", stiffness: 300, damping: 15 }}
+              >
+                <Instagram size={22} className="relative z-10" />
+                <span className="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+              </motion.a>
+
+              {/* LinkedIn */}
+              <motion.a
+                href={socialLinks.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+                className="w-12 h-12 rounded-xl flex items-center justify-center text-white bg-[#0077B5] shadow-md relative overflow-hidden group"
+                whileHover={{ 
+                  scale: 1.1, 
+                  rotate: 4,
+                  boxShadow: "0 0 20px rgba(0, 119, 181, 0.6)"
+                }}
+                whileTap={{ scale: 0.95 }}
+                transition={{ type: "spring", stiffness: 300, damping: 15 }}
+              >
+                <Linkedin size={22} className="relative z-10" />
+                <span className="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+              </motion.a>
+            </div>
           </div>
 
-          {/* Our Projects */}
-          <div>
-            <h3 className="text-white font-semibold mb-4">Our Projects</h3>
-            <ul className="space-y-2">
-              <li><Link to="/projects/pehchaan" className="text-sm hover:text-amber-400 transition-colors">Project Pehchaan</Link></li>
-              <li><Link to="/projects/sehej" className="text-sm hover:text-amber-400 transition-colors">Project Sehej</Link></li>
-              <li><Link to="/projects/kashida" className="text-sm hover:text-amber-400 transition-colors">Project Kashida</Link></li>
-              <li><Link to="/projects/ishnakari" className="text-sm hover:text-amber-400 transition-colors">Ishnakari</Link></li>
-              <li><Link to="/projects/sugavya" className="text-sm hover:text-amber-400 transition-colors">Project Sugavya</Link></li>
-              <li><Link to="/projects/greenhaven" className="text-sm hover:text-amber-400 transition-colors">Project Green Haven</Link></li>
-            </ul>
-          </div>
-
-          {/* Contact Info */}
-          <div>
-            <h3 className="text-white font-semibold mb-4">Contact Us</h3>
-            <ul className="space-y-3">
-              <li className="flex items-start space-x-3">
-                <MapPin size={18} className="text-amber-400 mt-1 flex-shrink-0" />
-                <span className="text-sm">Shaheed Rajguru College of Applied Sciences for Women, University of Delhi</span>
-              </li>
-              <li className="flex items-center space-x-3">
-                <Mail size={18} className="text-amber-400 flex-shrink-0" />
-                <a href={`mailto:${socialLinks.email}`} className="text-sm hover:text-amber-400 transition-colors">
-                  {socialLinks.email}
-                </a>
-              </li>
-              <li className="flex items-center space-x-3">
-                <Phone size={18} className="text-amber-400 flex-shrink-0" />
-                <span className="text-sm">{socialLinks.phone}</span>
-              </li>
-            </ul>
-          </div>
         </div>
 
-        <div className="border-t border-amber-500/20 mt-8 pt-8 text-center">
-          <p className="text-sm text-gray-400">
-            © {new Date().getFullYear()} Enactus Shaheed Rajguru. All rights reserved.
-          </p>
-          <p className="text-xs text-gray-500 mt-2">
-            Part of Global Enactus Network | 33+ Countries
-          </p>
+        {/* Small Elegant Copyright Bar */}
+        <div className="border-t border-white/5 mt-16 pt-8 text-center flex flex-col sm:flex-row items-center justify-between text-xs text-gray-500 font-medium tracking-wide">
+          <p>© {new Date().getFullYear()} Enactus Shaheed Rajguru. All rights reserved.</p>
+          <div className="flex gap-4 mt-2 sm:mt-0 text-gray-600">
+            <span>Part of Global Enactus Network</span>
+            <span>•</span>
+            <span>33+ Countries</span>
+          </div>
         </div>
       </div>
     </footer>

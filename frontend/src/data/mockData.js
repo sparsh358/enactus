@@ -20,7 +20,7 @@ export const projects = [
     tagline: 'Social Inclusion & Empowerment',
     description: 'Empowering LGBTQIA+ community and underprivileged women through skill development, entrepreneurship, and community support.',
     year: '2018',
-    image: 'https://images.unsplash.com/photo-1559027615-cd4628902d4a?w=800&q=80',
+    image: '/images/pehchaan-logo.jpg',
     color: '#6366f1',
     sdgs: [4, 5, 8, 10],
     impact: {
@@ -36,7 +36,7 @@ export const projects = [
     tagline: 'Food-based Entrepreneurship',
     description: 'Creating nutritious, preservative-free food products while empowering individuals as micro-entrepreneurs.',
     year: '2019',
-    image: 'https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=800&q=80',
+    image: '/images/sehej-logo.jpg',
     color: '#f59e0b',
     sdgs: [2, 3, 5, 8, 9],
     impact: {
@@ -52,7 +52,7 @@ export const projects = [
     tagline: 'Sustainable Fashion & Women Empowerment',
     description: 'Training underprivileged women in textile upcycling and creating marketable sustainable fashion products.',
     year: '2018',
-    image: 'https://images.unsplash.com/photo-1558769132-cb1aea3c8565?w=800&q=80',
+    image: '/images/kashida-logo.jpg',
     color: '#ec4899',
     sdgs: [5, 8, 12],
     impact: {
@@ -67,7 +67,7 @@ export const projects = [
     tagline: 'Artisan-led Apparel Brand',
     description: 'An ethical fashion brand built around craftsmanship, promoting conscious fashion and empowering marginalized women.',
     year: '2019',
-    image: 'https://images.unsplash.com/photo-1617127365659-c47fa864d8bc?w=800&q=80',
+    image: '/images/ishnakari-logo.png',
     color: '#8b5cf6',
     sdgs: [5, 8, 10, 12],
     impact: {
@@ -82,7 +82,7 @@ export const projects = [
     tagline: 'Circular Economy & Eco-friendly Products',
     description: 'Transforming cow dung and urine into biodegradable products, promoting sustainable celebrations and rural livelihoods.',
     year: '2020',
-    image: 'https://images.unsplash.com/photo-1603899122634-f086ca5f5ddd?w=800&q=80',
+    image: '/images/sugavya-logo.jpg',
     color: '#10b981',
     sdgs: [8, 11, 12, 13, 17],
     impact: {
@@ -98,7 +98,7 @@ export const projects = [
     tagline: 'IoT-enabled Mushroom Cultivation',
     description: 'Addressing food security through sustainable mushroom cultivation using agricultural waste with cutting-edge IoT technology.',
     year: '2020',
-    image: 'https://images.unsplash.com/photo-1612550761236-324000db7cbf?w=800&q=80',
+    image: '/images/green-haven-logo.jpg',
     color: '#059669',
     sdgs: [1, 3, 8, 10, 12, 13],
     impact: {
@@ -114,9 +114,9 @@ export const projects = [
 export const testimonials = [
   {
     id: 1,
-    name: 'Nazim',
+    name: 'Nazim Ji',
     project: 'Project Sehej',
-    image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80',
+    image: '/images/najim-ji.jpg',
     quote: 'ESR gave me more than skills—they gave me confidence. Through food processing training, I started my own brand "New Bharat Jams & Cookies" and became an entrepreneur.',
     role: 'Food Entrepreneur'
   },
@@ -124,7 +124,7 @@ export const testimonials = [
     id: 2,
     name: 'Ragini Ji',
     project: 'Ishnakari',
-    image: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&q=80',
+    image: '/images/ragini-ji.jpg',
     quote: 'As a transgender woman, I faced many challenges. ESR\'s training in stitching and design helped me build "Ishnakari," my own apparel brand. Today, I have dignity and purpose.',
     role: 'Fashion Designer & Brand Owner'
   },
@@ -132,7 +132,7 @@ export const testimonials = [
     id: 3,
     name: 'Rupesh Ji',
     project: 'Rainbow Artist',
-    image: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&q=80',
+    image: '/images/rupesh-ji.jpg',
     quote: 'Through painting and crochet training, I found a medium for self-expression and empowerment. ESR created a safe space where I could grow.',
     role: 'Artist'
   },
@@ -148,7 +148,7 @@ export const testimonials = [
     id: 5,
     name: 'Sunny Ji',
     project: 'Project Pehchaan',
-    image: 'https://images.unsplash.com/photo-1557862921-37829c790f19?w=400&q=80',
+    image: '/images/sunnyji.jpg',
     quote: 'After years of hardship, Pehchaan gave me acceptance and skills. Through MCP training, I started my own clothing brand. ESR transformed my life.',
     role: 'Entrepreneur'
   },
@@ -156,7 +156,7 @@ export const testimonials = [
     id: 6,
     name: 'Prof. Rekha Malhotra',
     project: 'Project Green Haven',
-    image: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&q=80',
+    image: '/images/prof-rekha.jpg',
     quote: 'Mentoring students in mushroom cultivation has been rewarding. Watching beneficiaries grow in confidence and build sustainable livelihoods is truly inspiring.',
     role: 'Faculty Mentor, Microbiology Dept.'
   }
@@ -211,9 +211,8 @@ export const timeline = [
 ];
 
 export const socialLinks = {
-  instagram: '#',
-  linkedin: '#',
-  twitter: '#',
+  instagram: 'https://www.instagram.com/enactusrajguru/',
+  linkedin: 'https://www.linkedin.com/company/enactus-shaheed-rajguru-college/',
   facebook: '#',
   email: 'contact@enactussrcasw.org',
   phone: '+91-XXXXXXXXXX'
